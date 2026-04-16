@@ -1,0 +1,445 @@
+// ============================================================
+// VARIABLES
+// (move these to a _variables.scss partial if your build uses one)
+// ============================================================
+$defaultFont:  'DM Sans', sans-serif;
+$headerFont:   'Bebas Neue', cursive;
+$markerFont:   'Permanent Marker', cursive;
+
+$lightWeight:  300;
+$normalWeight: 400;
+$boldWeight:   700;
+
+$gutter:  1.5rem;
+$leading: 1.75;
+
+// Color palette — light mode skate theme
+$tColor:     #1a1a1a;           // headings / dark text
+$pColor:     #444444;           // paragraph text
+$sColor:     #ff6b00;           // orange accent
+$navBg:      #111111;           // nav bar background
+$cardBack:   #1a1a1a;           // flip-card back
+$footerBg:   #111111;           // footer background
+
+
+// ============================================================
+// RESET & BASE
+// ============================================================
+html {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+* {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $defaultFont;
+  font-weight: $lightWeight;
+  min-width: 320px;
+  background-color: #ffffff;
+  color: $pColor;
+  overflow-x: hidden;
+}
+
+
+// ============================================================
+// HEADER
+// ============================================================
+#headerWrapper {
+  background-color: #ffffff;
+  width: 100%;
+  border-bottom: 2px solid #eeeeee;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem $gutter;
+
+  img {
+    max-width: 250px;
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+#navWrapper {
+  background-color: $navBg;
+  width: 100%;
+}
+
+nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: none;
+  font-size: 1.2rem;
+
+  li {
+    text-align: center;
+
+    a {
+      color: #ffffff;
+      display: block;
+      padding: 1rem $gutter;
+      text-decoration: none;
+      font-family: $defaultFont;
+      font-weight: $normalWeight;
+      font-size: 0.875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.25s ease, color 0.25s ease;
+
+      &:hover {
+        background-color: $sColor;
+        color: #ffffff;
+      }
+    }
+
+    &.active a {
+      background-color: $sColor;
+      color: #ffffff;
+    }
+  }
+}
+
+nav ul.active {
+  display: block;
+}
+
+
+// ============================================================
+// HAMBURGER BUTTON
+// ============================================================
+#hamburgerBtn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+#hamburgerBtn span {
+  position: absolute;
+  left: 22%;
+  width: 56%;
+  height: 3px;
+  background: $tColor;
+  border-radius: 2px;
+}
+
+#hamburgerBtn span:nth-child(1) { top: 25%; }
+#hamburgerBtn span:nth-child(2) { top: 45%; }
+#hamburgerBtn span:nth-child(3) { top: 65%; }
+
+#hamburgerBtn.open span:nth-child(1) {
+  transform: rotate(45deg);
+  top: 45%;
+}
+#hamburgerBtn.open span:nth-child(2) { opacity: 0; }
+#hamburgerBtn.open span:nth-child(3) {
+  transform: rotate(-45deg);
+  top: 45%;
+}
+
+
+// ============================================================
+// DESKTOP NAVIGATION
+// ============================================================
+@media (min-width: 768px) {
+  header img { max-width: 400px; }
+
+  #hamburgerBtn { display: none; }
+
+  nav ul {
+    display: flex !important;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0;
+
+    li a {
+      padding: 1.25rem 2rem;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  header img { max-width: 200px; }
+}
+
+@media (max-width: 480px) {
+  header img { max-width: 170px; }
+}
+
+
+// ============================================================
+// MAIN CONTENT
+// ============================================================
+main {
+  h1 {
+    padding: 1.25rem $gutter 0.25rem $gutter;
+    font-family: $headerFont;
+    font-size: 2rem;
+    color: $tColor;
+    font-weight: $boldWeight;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-family: $headerFont;
+    font-size: 1.6rem;
+    font-weight: $boldWeight;
+    color: $tColor;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 1rem $gutter 0.25rem $gutter;
+  }
+
+  p {
+    padding: 0.5rem $gutter;
+    color: $pColor;
+    line-height: $leading;
+    font-size: 1rem;
+    font-weight: $normalWeight;
+  }
+
+  h3 {
+    font-family: $defaultFont;
+    font-weight: $lightWeight;
+    font-style: italic;
+    color: $pColor;
+    padding: 0.25rem $gutter 0.75rem $gutter;
+  }
+
+  h1, h2, h3, p {
+    padding-left: $gutter;
+  }
+}
+
+// Scale headings up on wider screens
+@media (min-width: 480px) {
+  main h1 { font-size: 2.4rem; }
+  main h2 { font-size: 1.9rem; }
+}
+
+@media (min-width: 768px) {
+  main h1 { font-size: 2.8rem; }
+  main h2 { font-size: 2rem; }
+}
+
+
+// ============================================================
+// HERO
+// ============================================================
+.hero {
+  position: relative;
+
+  video {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  div {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    color: white;
+    text-align: center;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.92) 0%,
+      rgba(0, 0, 0, 0.72) 55%,
+      rgba(0, 0, 0, 0.35) 100%
+    );
+    padding: 14px 16px;
+
+    h3 {
+      font-family: $headerFont;
+      font-weight: $boldWeight;
+      font-size: 1.8rem;
+      color: #ffffff;
+      font-style: normal;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: $normalWeight;
+      font-size: 1rem;
+      padding: 0.25rem 0 0 0;
+
+      a {
+        color: $sColor;
+        font-weight: $boldWeight;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
+
+
+// ============================================================
+// FLIP CARDS
+// ============================================================
+
+// Mobile: single centered column, card fills available width
+.cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $gutter;
+  padding: 1rem $gutter 2rem $gutter;
+}
+
+.flip-card {
+  background-color: transparent;
+  width: 100%;
+  max-width: 380px;
+  height: 480px;
+  border: 1px solid #e5e5e5;
+  perspective: 1000px;
+  overflow: hidden;
+}
+
+// Two-column grid kicks in once there's enough room for two cards
+@media (min-width: 720px) {
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 333px);
+    justify-content: center;
+    gap: $gutter;
+    padding: 1rem $gutter 2rem $gutter;
+  }
+
+  .flip-card {
+    width: 333px;
+    height: 500px;
+  }
+
+  .flip-card:nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-card-front {
+  background-color: #f0f0f0;
+  color: $tColor;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.flip-card-back {
+  background-color: $cardBack;
+  color: white;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1.75rem;
+
+  h1 {
+    font-family: $markerFont;
+    color: #ffffff;
+    font-size: 1.75rem;
+    font-weight: $normalWeight;
+    padding: 0 0 0.5rem 0;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid $sColor;
+    width: 100%;
+    text-align: center;
+  }
+
+  .speaker-title {
+    color: $sColor;
+    font-size: 0.8rem;
+    font-weight: $boldWeight;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.5rem 0 0.75rem 0;
+    text-align: center;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    padding: 0;
+    font-weight: $lightWeight;
+    text-align: center;
+  }
+}
+
+
+// ============================================================
+// FOOTER
+// ============================================================
+#footerWrapper {
+  background-color: $footerBg;
+}
+
+footer {
+  font-family: $defaultFont;
+  font-size: 0.9rem;
+  padding: 1.25rem $gutter;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+  line-height: $leading;
+
+  a {
+    color: $sColor;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

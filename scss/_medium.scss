@@ -1,0 +1,38 @@
+// ============================================================
+// MEDIUM — tablet & up breakpoint overrides
+// ============================================================
+
+/* Hide hamburger, show full nav */
+#hamburgerBtn { display: none; }
+#primaryNav    { display: flex; }
+
+nav {
+  border: none;
+  font-size: 0.85rem;
+  font-weight: $normalWeight;
+  padding: 0.5rem 1.2rem;
+  transition: background 0.5s linear;
+}
+
+ul li a:hover {
+  background-color: $sColor;
+}
+
+/* Cards side-by-side at medium widths */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 333px);
+  justify-content: center;
+  gap: 20px;
+  padding: 1rem 1.5rem 2rem;
+}
+
+.flip-card {
+  width: 333px;
+  height: 500px;
+}
+
+.flip-card:nth-child(3) {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
